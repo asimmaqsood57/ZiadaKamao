@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @nestjs/cli@latest new ziadakamao-backend --strict --package-manager npm --skip-git)",
+      "Bash(npm install:*)",
+      "Bash(npx prisma:*)",
+      "Bash(cd:*)",
+      "Bash(npm run:*)",
+      "Bash(npx create-next-app@latest ziadakamao-frontend --typescript --tailwind --app --src-dir --import-alias \"@/*\" --use-npm --no-eslint --no-turbopack --skip-install)",
+      "Bash(npx shadcn@latest add button card input label select badge dialog sheet progress avatar separator tabs skeleton --yes)"
+    ]
+  }
+}

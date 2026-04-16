@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── ENUMS ──────────────────────────────────────────────────────────────────
+
+enum SubscriptionTier {
+  free
+  pro
+  plus
+  b2b
+}
+
+enum PrimarySkill {
+  finance_accounts
+  hr_admin
+  sales_bd
+  it_software
+  marketing
+  operations
+  management
+  legal
+  procurement
+  customer_service
+  project_mgmt
+  other
+}
+
+enum RiskTolerance {
+  very_low
+  low
+  medium
+  high
+}
+
+enum IncomeCategory {
+  freelancing
+  teaching
+  business
+  investment
+  consulting
+}
+
+enum RiskLevel {
+  very_low
+  low
+  medium
+  high
+}
+
+enum IncomeSource {
+  bookkeeping
+  tax_filing
+  training
+  freelancing
+  consulting
+  selling
+  investment_return
+  other
+}
+
+enum MilestoneType {
+  FIRST_EARNING
+  FIRST_CLIENT
+  GOAL_50_PERCENT
+  GOAL_100_PERCENT
+  STREAK_7
+  STREAK_30
+  STREAK_90
+  EARNING_50K
+  EARNING_100K
+}
+
+// ── MODELS ─────────────────────────────────────────────────────────────────
+
+model User {
+  id                    String            @id @default(uuid())
+  email                 String            @unique
+  phone                 String?
+  fullName              String
+  hashedPassword        String?
+  refreshToken          String?
+  subscriptionTier      SubscriptionTier  @default(free)
+  subscriptionExpiresAt DateTime?
+  isEmailVerified       Boolean           @default(false)
+  isOnboardingComplete  Boolean           @default(false)
+  avatarUrl             String?
+  city                  String?
+  isPublicProfile       Boolean           @default(true)
+  referralCode          String?           @unique @default(uuid())
+  referredBy            String?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  onboardingProfile     OnboardingProfile?
+  incomeLogs            IncomeLog[]
+  streak                Streak?
+  dailyTasks            DailyTask[]
+  recommendations       Recommendation[]
+  posts                 Post[]
+  milestones            UserMilestone[]
+  shareCardViews        ShareCardView[]
+
+  @@map("users")
+}
+
+model OnboardingProfile {
+  id                      String        @id @default(uuid())
+  userId                  String        @unique
+  user                    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  primarySkill            PrimarySkill
+  additionalSkills        String[]
+  jobTitle                String
+  yearsExperience         Int?
+  companyType             String?
+
+  monthlyIncomeTargetPkr  Int
+  freeHoursPerWeek        Int
+  riskTolerance           RiskTolerance @default(low)
+  startupCapitalPkr       Int           @default(0)
+
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+
+  @@map("onboarding_profiles")
+}
+
+model IncomeStream {
+  id                String          @id @default(uuid())
+  name              String          @unique
+  nameUrdu          String?
+  category          IncomeCategory
+  targetSkills      String[]
+  minEarningPkr     Int
+  maxEarningPkr     Int
+  minHoursPerWeek   Int
+  maxHoursPerWeek   Int
+  startupCostPkr    Int             @default(0)
+  riskLevel         RiskLevel
+  description       String          @db.Text
+  platforms         String[]
+  tags              String[]
+  actionPlanTemplate Json?
+  isActive          Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+
+  recommendations   Recommendation[]
+  incomeLogs        IncomeLog[]
+
+  @@map("income_streams")
+}
+
+model Recommendation {
+  id                  String        @id @default(uuid())
+  userId              String
+  user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  incomeStreamId      String
+  incomeStream        IncomeStream  @relation(fields: [incomeStreamId], references: [id])
+
+  matchScore          Int
+  personalizedReason  String        @db.Text
+  actionPlan          Json
+  rank                Int
+  isChosen            Boolean       @default(false)
+  chosenAt            DateTime?
+
+  createdAt           DateTime      @default(now())
+
+  dailyTasks          DailyTask[]
+
+  @@map("recommendations")
+}
+
+model DailyTask {
+  id               String          @id @default(uuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recommendationId String?
+  recommendation   Recommendation? @relation(fields: [recommendationId], references: [id])
+
+  title            String
+  description      String?
+  points           Int
+  taskDate         DateTime        @db.Date
+  isCompleted      Boolean         @default(false)
+  completedAt      DateTime?
+  weekNumber       Int
+  dayNumber        Int
+
+  createdAt        DateTime        @default(now())
+
+  @@unique([userId, taskDate, dayNumber])
+  @@map("daily_tasks")
+}
+
+model IncomeLog {
+  id              String        @id @default(uuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  incomeStreamId  String?
+  incomeStream    IncomeStream? @relation(fields: [incomeStreamId], references: [id])
+
+  amountPkr       Int
+  source          IncomeSource
+  description     String?
+  clientName      String?
+  earnedDate      DateTime      @db.Date
+  isFirstEarning  Boolean       @default(false)
+
+  createdAt       DateTime      @default(now())
+
+  @@map("income_logs")
+}
+
+model Streak {
+  id              String    @id @default(uuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  totalPoints     Int       @default(0)
+  lastActiveDate  DateTime? @db.Date
+  isFrozen        Boolean   @default(false)
+
+  updatedAt       DateTime  @updatedAt
+
+  @@map("streaks")
+}
+
+model Post {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  content     String    @db.Text
+  likesCount  Int       @default(0)
+  isVerified  Boolean   @default(false)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("posts")
+}
+
+model UserMilestone {
+  id            String        @id @default(uuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type          MilestoneType
+  amountPkr     Int?
+  achievedAt    DateTime      @default(now())
+  isPublic      Boolean       @default(true)
+
+  @@unique([userId, type])
+  @@map("user_milestones")
+}
+
+model ShareCardView {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  platform  String
+  viewerIp  String?
+  converted Boolean   @default(false)
+
+  createdAt DateTime  @default(now())
+
+  @@map("share_card_views")
+}

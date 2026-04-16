@@ -1,0 +1,96 @@
+import { PrismaService } from '../../prisma/prisma.service';
+import { CreatePostDto } from './dto/create-post.dto';
+export declare class CommunityService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    getFeed(page?: number, limit?: number): Promise<{
+        posts: ({
+            user: {
+                id: string;
+                onboardingProfile: {
+                    jobTitle: string;
+                } | null;
+                fullName: string;
+                avatarUrl: string | null;
+                city: string | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            userId: string;
+            content: string;
+            likesCount: number;
+            isVerified: boolean;
+        })[];
+        meta: {
+            total: number;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
+    createPost(userId: string, dto: CreatePostDto): Promise<{
+        user: {
+            id: string;
+            fullName: string;
+            avatarUrl: string | null;
+        };
+    } & {
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        userId: string;
+        content: string;
+        likesCount: number;
+        isVerified: boolean;
+    }>;
+    likePost(postId: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        userId: string;
+        content: string;
+        likesCount: number;
+        isVerified: boolean;
+    }>;
+    getWinWall(page?: number, limit?: number): Promise<{
+        milestones: ({
+            user: {
+                id: string;
+                onboardingProfile: {
+                    jobTitle: string;
+                } | null;
+                fullName: string;
+                avatarUrl: string | null;
+                city: string | null;
+            };
+        } & {
+            id: string;
+            type: import("@prisma/client").$Enums.MilestoneType;
+            userId: string;
+            amountPkr: number | null;
+            achievedAt: Date;
+            isPublic: boolean;
+        })[];
+        meta: {
+            total: number;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
+    getMonthlyLeaderboard(): Promise<{
+        rank: number;
+        user: {
+            id: string;
+            onboardingProfile: {
+                jobTitle: string;
+            } | null;
+            fullName: string;
+            avatarUrl: string | null;
+            city: string | null;
+        } | undefined;
+        monthlyIncomePkr: number;
+    }[]>;
+}
