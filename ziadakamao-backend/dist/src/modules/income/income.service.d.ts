@@ -9,8 +9,8 @@ export declare class IncomeService {
     constructor(prisma: PrismaService, streaksService: StreaksService, notificationsService: NotificationsService);
     logIncome(userId: string, dto: LogIncomeDto): Promise<{
         id: string;
-        description: string | null;
         createdAt: Date;
+        description: string | null;
         userId: string;
         amountPkr: number;
         incomeStreamId: string | null;
@@ -27,8 +27,8 @@ export declare class IncomeService {
             } | null;
         } & {
             id: string;
-            description: string | null;
             createdAt: Date;
+            description: string | null;
             userId: string;
             amountPkr: number;
             incomeStreamId: string | null;
@@ -53,8 +53,8 @@ export declare class IncomeService {
         bySource: Record<string, number>;
         logs: {
             id: string;
-            description: string | null;
             createdAt: Date;
+            description: string | null;
             userId: string;
             amountPkr: number;
             incomeStreamId: string | null;
@@ -69,9 +69,9 @@ export declare class IncomeService {
     }>;
     getMilestones(userId: string): Promise<{
         id: string;
-        type: import("@prisma/client").$Enums.MilestoneType;
         userId: string;
         amountPkr: number | null;
+        type: import("@prisma/client").$Enums.MilestoneType;
         achievedAt: Date;
         isPublic: boolean;
     }[]>;

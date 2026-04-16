@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
+import Image from 'next/image';
 import { toast } from 'sonner';
 import { useAppDispatch } from '@/store/hooks';
 import { useLoginMutation } from '@/store/api/authApi';
@@ -25,36 +26,34 @@ export default function LoginPage() {
     try {
       const result = await login(data).unwrap();
       dispatch(setCredentials(result));
-      toast.success('Welcome back! 👋');
-      if (!result.user.isOnboardingComplete) {
-        router.push('/onboarding');
-      } else {
-        router.push('/dashboard');
-      }
+      toast.success('Welcome back!');
+      router.push(result.user.isOnboardingComplete ? '/dashboard' : '/onboarding');
     } catch (err: any) {
-      toast.error(err?.data?.error?.message || 'Login fail ho gaya — dobara try karein');
+      toast.error(err?.data?.error?.message || 'Login failed. Please check your credentials.');
     }
   };
 
   return (
     <div className="w-full max-w-md bg-white rounded-3xl p-8 shadow-sm border border-surface-200">
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-brand-blue to-brand-electric rounded-2xl mb-4">
-          <span className="text-white font-black text-xl">₨</span>
-        </div>
-        <h1 className="text-2xl font-black text-brand-navy">ZiadaKamao</h1>
-        <p className="text-surface-400 text-sm mt-1">Apne account mein login karein</p>
+        <Image
+          src="/vertical-logo.png"
+          alt="ZiadaKamao"
+          width={140}
+          height={140}
+          priority
+          className="mx-auto w-32 h-auto mb-4"
+        />
+        <p className="text-surface-400 text-sm">Sign in to your account</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-sm font-semibold text-surface-600 mb-1.5">
-            Email Address
-          </label>
+          <label className="block text-sm font-semibold text-surface-600 mb-1.5">Email Address</label>
           <input
             {...register('email')}
             type="email"
-            placeholder="ahmed@example.com"
+            placeholder="you@example.com"
             className="w-full px-4 py-3 rounded-xl border border-surface-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-light outline-none transition text-surface-800"
           />
           {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
@@ -68,9 +67,7 @@ export default function LoginPage() {
             placeholder="••••••••"
             className="w-full px-4 py-3 rounded-xl border border-surface-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-light outline-none transition text-surface-800"
           />
-          {errors.password && (
-            <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
-          )}
+          {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>}
         </div>
 
         <button
@@ -78,14 +75,14 @@ export default function LoginPage() {
           disabled={isLoading}
           className="w-full py-3.5 bg-gradient-to-r from-brand-blue to-brand-electric text-white font-bold rounded-xl shadow-lg disabled:opacity-60 transition"
         >
-          {isLoading ? 'Login ho raha hai...' : 'Login →'}
+          {isLoading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
 
       <p className="text-center text-surface-400 text-sm mt-6">
-        Account nahi hai?{' '}
-        <Link href="/register" className="text-brand-blue font-semibold">
-          Register karein
+        Don&apos;t have an account?{' '}
+        <Link href="/register" className="text-brand-blue font-semibold hover:underline">
+          Create one
         </Link>
       </p>
     </div>

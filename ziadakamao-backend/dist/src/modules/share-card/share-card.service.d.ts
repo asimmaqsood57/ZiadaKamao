@@ -1,6 +1,6 @@
 import { PrismaService } from '../../prisma/prisma.service';
 import { SharePlatform } from './dto/share-card.dto';
-import { Request } from 'express';
+import type { Request } from 'express';
 export declare class ShareCardService {
     private readonly prisma;
     constructor(prisma: PrismaService);
@@ -26,8 +26,8 @@ export declare class ShareCardService {
             category: import("@prisma/client").$Enums.IncomeCategory;
         };
         milestones: {
-            type: import("@prisma/client").$Enums.MilestoneType;
             amountPkr: number | null;
+            type: import("@prisma/client").$Enums.MilestoneType;
             achievedAt: Date;
         }[];
         shareUrl: string;
@@ -54,8 +54,8 @@ export declare class ShareCardService {
             category: import("@prisma/client").$Enums.IncomeCategory;
         };
         milestones: {
-            type: import("@prisma/client").$Enums.MilestoneType;
             amountPkr: number | null;
+            type: import("@prisma/client").$Enums.MilestoneType;
             achievedAt: Date;
         }[];
         shareUrl: string;

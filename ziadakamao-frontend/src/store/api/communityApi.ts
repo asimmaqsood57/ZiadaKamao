@@ -9,7 +9,7 @@ export const communityApi = baseApi.injectEndpoints({
       providesTags: ['Community'],
     }),
 
-    getMilestones: builder.query<{ milestones: Milestone[]; meta: { total: number } }, void>({
+    getCommunityMilestones: builder.query<{ milestones: Milestone[]; meta: { total: number } }, void>({
       query: () => '/community/milestones',
       transformResponse: (res: { data: { milestones: Milestone[]; meta: { total: number } } }) =>
         res.data,
@@ -37,7 +37,7 @@ export const communityApi = baseApi.injectEndpoints({
 
 export const {
   useGetCommunityFeedQuery,
-  useGetMilestonesQuery,
+  useGetCommunityMilestonesQuery,
   useGetMonthlyLeaderboardQuery,
   useCreatePostMutation,
   useLikePostMutation,

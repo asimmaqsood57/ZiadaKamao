@@ -6,10 +6,10 @@ export declare class CommunityController {
     getFeed(page?: number, limit?: number): Promise<{
         posts: ({
             user: {
-                id: string;
                 onboardingProfile: {
                     jobTitle: string;
                 } | null;
+                id: string;
                 fullName: string;
                 avatarUrl: string | null;
                 city: string | null;
@@ -57,19 +57,19 @@ export declare class CommunityController {
     getWinWall(page?: number, limit?: number): Promise<{
         milestones: ({
             user: {
-                id: string;
                 onboardingProfile: {
                     jobTitle: string;
                 } | null;
+                id: string;
                 fullName: string;
                 avatarUrl: string | null;
                 city: string | null;
             };
         } & {
             id: string;
-            type: import("@prisma/client").$Enums.MilestoneType;
             userId: string;
             amountPkr: number | null;
+            type: import("@prisma/client").$Enums.MilestoneType;
             achievedAt: Date;
             isPublic: boolean;
         })[];
@@ -83,10 +83,10 @@ export declare class CommunityController {
     getLeaderboard(): Promise<{
         rank: number;
         user: {
-            id: string;
             onboardingProfile: {
                 jobTitle: string;
             } | null;
+            id: string;
             fullName: string;
             avatarUrl: string | null;
             city: string | null;

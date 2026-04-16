@@ -4,8 +4,6 @@ export declare class UsersService {
     private readonly prisma;
     constructor(prisma: PrismaService);
     getMe(userId: string): Promise<{
-        id: string;
-        createdAt: Date;
         onboardingProfile: {
             id: string;
             createdAt: Date;
@@ -31,10 +29,11 @@ export declare class UsersService {
             isFrozen: boolean;
             userId: string;
         } | null;
+        id: string;
         email: string;
-        fullName: string;
-        phone: string | null;
         referralCode: string | null;
+        phone: string | null;
+        fullName: string;
         subscriptionTier: import("@prisma/client").$Enums.SubscriptionTier;
         subscriptionExpiresAt: Date | null;
         isEmailVerified: boolean;
@@ -42,12 +41,13 @@ export declare class UsersService {
         avatarUrl: string | null;
         city: string | null;
         isPublicProfile: boolean;
+        createdAt: Date;
     }>;
     updateMe(userId: string, dto: UpdateProfileDto): Promise<{
         id: string;
         email: string;
-        fullName: string;
         phone: string | null;
+        fullName: string;
         subscriptionTier: import("@prisma/client").$Enums.SubscriptionTier;
         isOnboardingComplete: boolean;
         avatarUrl: string | null;

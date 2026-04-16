@@ -13,17 +13,17 @@ export declare class AuthService {
         refreshToken: string;
         user: {
             id: string;
-            createdAt: Date;
             email: string;
-            fullName: string;
-            phone: string | null;
             referralCode: string | null;
+            phone: string | null;
+            fullName: string;
             subscriptionTier: import("@prisma/client").$Enums.SubscriptionTier;
             isEmailVerified: boolean;
             isOnboardingComplete: boolean;
             avatarUrl: string | null;
             city: string | null;
             isPublicProfile: boolean;
+            createdAt: Date;
         };
     }>;
     login(dto: LoginDto): Promise<{
@@ -31,11 +31,10 @@ export declare class AuthService {
         refreshToken: string;
         user: {
             id: string;
-            createdAt: Date;
             email: string;
-            fullName: string;
-            phone: string | null;
             referralCode: string | null;
+            phone: string | null;
+            fullName: string;
             subscriptionTier: import("@prisma/client").$Enums.SubscriptionTier;
             subscriptionExpiresAt: Date | null;
             isEmailVerified: boolean;
@@ -44,6 +43,7 @@ export declare class AuthService {
             city: string | null;
             isPublicProfile: boolean;
             referredBy: string | null;
+            createdAt: Date;
             updatedAt: Date;
         };
     }>;

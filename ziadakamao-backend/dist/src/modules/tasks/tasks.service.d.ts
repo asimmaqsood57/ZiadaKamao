@@ -9,11 +9,11 @@ export declare class TasksService {
     getTodaysTasks(userId: string): Promise<any[]>;
     completeTask(userId: string, taskId: string): Promise<{
         id: string;
-        description: string | null;
         createdAt: Date;
-        title: string;
+        description: string | null;
         userId: string;
         recommendationId: string | null;
+        title: string;
         points: number;
         taskDate: Date;
         isCompleted: boolean;
@@ -24,11 +24,11 @@ export declare class TasksService {
     getHistory(userId: string, page?: number, limit?: number): Promise<{
         tasks: {
             id: string;
-            description: string | null;
             createdAt: Date;
-            title: string;
+            description: string | null;
             userId: string;
             recommendationId: string | null;
+            title: string;
             points: number;
             taskDate: Date;
             isCompleted: boolean;

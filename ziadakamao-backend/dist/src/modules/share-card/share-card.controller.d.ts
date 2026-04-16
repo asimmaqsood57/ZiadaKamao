@@ -26,8 +26,8 @@ export declare class ShareCardController {
             category: import("@prisma/client").$Enums.IncomeCategory;
         };
         milestones: {
-            type: import("@prisma/client").$Enums.MilestoneType;
             amountPkr: number | null;
+            type: import("@prisma/client").$Enums.MilestoneType;
             achievedAt: Date;
         }[];
         shareUrl: string;
@@ -54,8 +54,8 @@ export declare class ShareCardController {
             category: import("@prisma/client").$Enums.IncomeCategory;
         };
         milestones: {
-            type: import("@prisma/client").$Enums.MilestoneType;
             amountPkr: number | null;
+            type: import("@prisma/client").$Enums.MilestoneType;
             achievedAt: Date;
         }[];
         shareUrl: string;

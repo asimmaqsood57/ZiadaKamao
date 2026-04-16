@@ -34,10 +34,10 @@ export declare class StreaksService {
     } | null>;
     getLeaderboard(city?: string): Promise<({
         user: {
-            id: string;
             onboardingProfile: {
                 jobTitle: string;
             } | null;
+            id: string;
             fullName: string;
             avatarUrl: string | null;
             city: string | null;

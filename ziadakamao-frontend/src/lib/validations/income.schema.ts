@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const logIncomeSchema = z.object({
   amountPkr: z
-    .number({ invalid_type_error: 'Amount likhein' })
+    .number({ error: 'Amount likhein' })
     .min(1, 'Amount likhein')
     .max(10_000_000, 'Amount bohot zyada hai'),
   source: z.enum([

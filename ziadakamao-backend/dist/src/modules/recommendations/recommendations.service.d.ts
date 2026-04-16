@@ -11,7 +11,10 @@ export declare class RecommendationsService {
         actionPlan: any;
         incomeStream: {
             id: string;
+            createdAt: Date;
             name: string;
+            tags: string[];
+            description: string;
             nameUrdu: string | null;
             category: import("@prisma/client").$Enums.IncomeCategory;
             targetSkills: string[];
@@ -21,12 +24,9 @@ export declare class RecommendationsService {
             maxHoursPerWeek: number;
             startupCostPkr: number;
             riskLevel: import("@prisma/client").$Enums.RiskLevel;
-            description: string;
             platforms: string[];
-            tags: string[];
             actionPlanTemplate: import("@prisma/client/runtime/client").JsonValue | null;
             isActive: boolean;
-            createdAt: Date;
         };
         id: string;
         createdAt: Date;
@@ -41,7 +41,10 @@ export declare class RecommendationsService {
     getActionPlan(userId: string, recommendationId: string): Promise<{
         incomeStream: {
             id: string;
+            createdAt: Date;
             name: string;
+            tags: string[];
+            description: string;
             nameUrdu: string | null;
             category: import("@prisma/client").$Enums.IncomeCategory;
             targetSkills: string[];
@@ -51,12 +54,9 @@ export declare class RecommendationsService {
             maxHoursPerWeek: number;
             startupCostPkr: number;
             riskLevel: import("@prisma/client").$Enums.RiskLevel;
-            description: string;
             platforms: string[];
-            tags: string[];
             actionPlanTemplate: import("@prisma/client/runtime/client").JsonValue | null;
             isActive: boolean;
-            createdAt: Date;
         };
     } & {
         id: string;

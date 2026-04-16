@@ -12,8 +12,8 @@ export declare class JwtStrategy extends JwtStrategy_base {
     validate(payload: JwtPayload): Promise<{
         id: string;
         email: string;
-        fullName: string;
         phone: string | null;
+        fullName: string;
         subscriptionTier: import("@prisma/client").$Enums.SubscriptionTier;
         isEmailVerified: boolean;
         isOnboardingComplete: boolean;
